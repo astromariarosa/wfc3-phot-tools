@@ -55,11 +55,7 @@ def download_products(query_products, output_dir=os.getcwd()):
 
     temp_dir = os.path.join(output_dir, 'temp')
 
-    if os.path.exists(temp_dir):
-        raise Exception("'temp' directory already exists in `output_dir`: "\
-                        f"{output_dir}")
-
-    else:
+    if not os.path.exists(temp_dir):
         os.makedirs(temp_dir)
         print(f'Created temporary directory at: {temp_dir}')
 
